@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="apple-touch-icon" href="../apple-touch-icon-v10.png" />
+<link rel="icon" href="../icon-192-v10.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Be Grace" />
+<title>感情の家計簿｜Be Grace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ivory: #fffdfc;
+    --ivory-deep: #f7eeee;
+    --ink: #2f2e2c;
+    --ink-soft: #6c6a64;
+    --ink-faint: #a6a29b;
+    --line: rgba(60, 56, 51, 0.10);
+    --card: rgba(255, 255, 255, 0.66);
+    --accent: #c98f9b;
+    --accent-deep: #a8707d;
+    --accent-soft: rgba(201, 143, 155, 0.12);
+    --shadow: 0 18px 50px -28px rgba(70, 60, 45, 0.45);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 80% at 50% -10%, #ffffff 0%, rgba(255,255,255,0) 55%),
+      linear-gradient(180deg, var(--ivory) 0%, var(--ivory-deep) 100%);
+    background-attachment: fixed;
+    min-height: 100vh; line-height: 1.9; letter-spacing: 0.04em;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: 100%; max-width: 640px; margin: 0 auto; padding: 0 22px 60px; }
+  .top { padding: 26px 0 8px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 15px; letter-spacing: 0.12em; color: var(--ink-soft);
+    text-decoration: none; background: none; border: none; cursor: pointer;
+  }
+  .head { text-align: center; padding: 18px 0 6px; }
+  .head__en { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 15px; letter-spacing: 0.26em; color: var(--accent-deep); }
+  .head__name { font-size: clamp(30px, 8vw, 44px); font-weight: 500; letter-spacing: 0.14em; margin-top: 4px; }
+  .head__copy { margin-top: 10px; font-size: 13.5px; letter-spacing: 0.14em; color: var(--ink-soft); line-height: 2; }
+  .head__line { width: 1px; height: 32px; margin: 14px auto 0; background: linear-gradient(180deg, transparent, var(--accent), transparent); opacity: .7; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: var(--shadow); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    padding: clamp(24px, 6vw, 36px) clamp(20px, 5vw, 30px); margin: 20px 0;
+  }
+  .label { text-align: center; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px; letter-spacing: 0.26em; color: var(--accent-deep); text-transform: uppercase; }
+  .ja { text-align: center; font-size: 18px; font-weight: 500; letter-spacing: 0.10em; margin-top: 4px; }
+  .lead { text-align: center; font-size: 13.5px; color: var(--ink-soft); letter-spacing: 0.06em; line-height: 2; margin-top: 10px; }
+
+  /* 入口 */
+  .gate { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0 8px; }
+  .gate__card {
+    font-family: inherit; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow);
+    padding: 24px 12px; cursor: pointer; color: inherit;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: all .3s;
+  }
+  .gate__card--wide { grid-column: 1 / -1; width: 100%; }
+  .howto { text-align: center; font-size: 13.5px; color: var(--ink-soft); letter-spacing: 0.06em; line-height: 1.9; margin: 18px 0 4px; }
+  .main {
+    font-family: inherit; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    margin-top: 16px; padding: 30px 16px; border-radius: 8px; border: 1px solid var(--accent); cursor: pointer; color: var(--ink);
+    background: linear-gradient(180deg, #fff 0%, var(--accent-soft) 100%); box-shadow: 0 20px 44px -24px var(--accent);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .main:active { background: #fff !important; }
+  .main__ja { font-size: 21px; font-weight: 500; letter-spacing: 0.10em; }
+  .feelGate { margin-top: 14px; }
+  .mini { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+  .mini__btn {
+    font-family: inherit; font-size: 13px; letter-spacing: 0.06em; color: var(--ink-soft); background: rgba(255,255,255,.7);
+    border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .mini__btn:active { border-color: var(--accent) !important; color: var(--accent-deep) !important; }
+  .gate__card:active { border-color: var(--accent) !important; box-shadow: 0 12px 26px -12px var(--accent) !important; background:#fff !important; }
+  .gate__en { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 13px; letter-spacing: 0.22em; color: var(--accent-deep); text-transform: uppercase; }
+  .gate__ja { font-size: 17px; font-weight: 500; letter-spacing: 0.08em; }
+  .gate__copy { font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
+
+  /* 入力 */
+  .q { margin-top: 26px; }
+  .q__ask { font-size: 16px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.7; text-align: center; }
+  .q__sub { font-size: 12.5px; color: var(--ink-faint); text-align: center; margin-top: 4px; }
+  textarea, input[type=text] {
+    width: 100%; margin-top: 12px; font-family: inherit; font-size: 16px; color: var(--ink);
+    background: rgba(255,255,255,0.8); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; line-height: 1.7; letter-spacing: 0.03em; resize: vertical;
+  }
+  textarea { min-height: 84px; }
+  textarea:focus, input:focus { outline: none; border-color: var(--accent); }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; justify-content: center; }
+  .choice {
+    font-family: inherit; font-size: 14px; letter-spacing: 0.04em; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer;
+    box-shadow: 0 6px 18px -10px rgba(90,90,120,0.18); transition: all .25s;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .choice:active, .choice.is-on { border-color: var(--accent) !important; color: var(--accent-deep) !important; background: #fff !important; box-shadow: 0 10px 22px -10px var(--accent) !important; }
+  .hint {
+    margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft);
+    font-size: 14px; line-height: 1.9; text-align: center; color: var(--ink);
+  }
+  .controls { display: flex; justify-content: center; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+  .btn {
+    font-family: inherit; font-size: 15px; letter-spacing: 0.14em; cursor: pointer; border-radius: 999px;
+    padding: 12px 28px; border: 1px solid var(--accent); transition: all .3s;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .btn--primary { background: var(--accent); color: #fff; }
+  .btn--primary:active { background: var(--accent-deep); }
+  .btn--ghost { background: transparent; color: var(--ink-soft); border-color: var(--line); }
+  .btn--small { font-size: 13px; padding: 8px 18px; letter-spacing: 0.08em; }
+  .is-hidden { display: none !important; }
+
+  /* カラダに戻る */
+  .breath { text-align: center; margin-top: 18px; }
+  .breath__circle {
+    display: flex; align-items: center; justify-content: center; font-family: inherit;
+    width: 140px; height: 140px; margin: 10px auto; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--accent); background: radial-gradient(circle, #fff 0%, var(--accent-soft) 100%);
+    transform: scale(.72); transition-property: transform; transition-timing-function: ease-in-out;
+    color: var(--accent-deep); font-size: 15px; letter-spacing: 0.12em; line-height: 1.6;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  .breath__guide { font-size: 12.5px; color: var(--ink-faint); line-height: 1.8; margin-bottom: 10px; }
+  .breath__list { font-size: 14.5px; line-height: 2.2; color: var(--ink); }
+
+  /* 握れる・握れない */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .col { border: 1px solid var(--line); border-radius: 8px; padding: 14px 12px; background: rgba(255,255,255,.6); }
+  .col__h { font-size: 14px; font-weight: 500; text-align: center; letter-spacing: 0.1em; }
+  .col__note { font-size: 11.5px; color: var(--ink-faint); text-align: center; line-height: 1.6; margin-top: 2px; }
+  .item { font-size: 13.5px; line-height: 1.7; padding: 9px 0; border-top: 1px solid var(--line); display: flex; gap: 6px; align-items: flex-start; }
+  .item:first-of-type { border-top: none; }
+  .item span { flex: 1; }
+  .item small { display: block; color: var(--accent-deep); font-size: 12px; }
+  .days { text-align: center; font-size: 13px; color: var(--accent-deep); letter-spacing: 0.10em; margin-top: 2px; }
+  .howto__list p { font-size: 14px; line-height: 1.95; margin-top: 16px; }
+  .howto__list b { font-weight: 500; color: var(--accent-deep); }
+  .valIn { margin-top: 10px !important; }
+  .area { font-size: 13px; line-height: 2; text-align: center; margin-top: 8px; color: var(--ink); }
+  .done { font-family: inherit; flex: none; font-size: 11.5px; color: var(--accent-deep); background: #fff; border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+  .del { background: none; border: none; color: var(--ink-faint); font-size: 16px; cursor: pointer; padding: 0 4px; line-height: 1; }
+
+  /* 記録 */
+  .bars { margin-top: 16px; }
+  .bar { display: grid; grid-template-columns: 5.5em 1fr 2em; align-items: center; gap: 10px; margin: 10px 0; font-size: 13.5px; }
+  .bar__track { height: 10px; border-radius: 999px; background: rgba(0,0,0,0.05); overflow: hidden; }
+  .bar__fill { height: 100%; border-radius: 999px; background: var(--accent); }
+  .bar__n { text-align: right; color: var(--ink-soft); font-size: 12.5px; }
+  .log { margin-top: 18px; }
+  .log__day { font-family: "Cormorant Garamond", serif; font-style: italic; color: var(--accent-deep); letter-spacing: 0.14em; margin-top: 20px; font-size: 15px; }
+  .entry { border-top: 1px solid var(--line); padding: 12px 0; font-size: 13.5px; line-height: 1.85; }
+  .entry b { font-weight: 500; }
+  .entry .tag { display: inline-block; font-size: 12px; color: var(--accent-deep); border: 1px solid var(--accent); border-radius: 999px; padding: 0 10px; margin-right: 6px; }
+  .empty { text-align: center; color: var(--ink-faint); font-size: 13.5px; margin-top: 16px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: rgba(47,46,44,.86); color: #fff;
+    font-size: 13.5px; padding: 10px 20px; border-radius: 999px; letter-spacing: 0.06em; opacity: 0; transition: opacity .4s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+  .words { text-align: center; font-size: 15px; line-height: 2.1; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../index.html">← Be Grace WORLD</a></div>
+
+  <!-- ===== ホーム ===== -->
+  <section id="home">
+    <div class="head">
+      <div class="head__en">Emotion Book</div>
+      <h1 class="head__name">感情の家計簿</h1>
+      <p class="head__copy">何に時間を使うかだけでなく、<br>何に感情を使うか。</p>
+      <div class="head__line"></div>
+    </div>
+
+    <p class="howto">朝に意図して、感情が動いたら書いて、夜に振り返る。</p>
+    <p class="days" id="dayCount"></p>
+
+    <button class="main" id="mainGate" data-go="morning">
+      <span class="gate__en" id="mainEn">Morning</span>
+      <span class="main__ja" id="mainJa">朝の3分を始める</span>
+      <span class="gate__copy" id="mainCopy">今日、何にエネルギーを使う？</span>
+    </button>
+
+    <button class="gate__card gate__card--wide feelGate" data-go="feel">
+      <span class="gate__en">When I feel</span>
+      <span class="gate__ja">感情が動いたとき</span>
+      <span class="gate__copy">いつでも。責めるためではなく、自分を知るために。</span>
+    </button>
+
+    <button class="gate__card gate__card--wide feelGate" data-go="hold">
+      <span class="gate__en">My Hands</span>
+      <span class="gate__ja">頭から離れないことがあるとき</span>
+      <span class="gate__copy">握れること・握れないことを仕分けて、心を軽くする</span>
+    </button>
+
+    <div class="mini">
+      <button class="mini__btn" id="otherGate" data-go="night">夜の3分</button>
+      <button class="mini__btn" data-go="values">大切にしたい5つ</button>
+      <button class="mini__btn" data-go="log">わたしの記録</button>
+      <button class="mini__btn" data-go="howto">使い方</button>
+    </div>
+
+    <div class="card">
+      <p class="words">時間も、お金も、思考も、感情も、<br>わたしの大切な人生の資産。<br>わたしのエネルギーは、<br>わたしの人生のために使う。</p>
+      <p class="lead" style="margin-top:14px">目的は、ネガティブな感情をなくすことではありません。<br>自分が何に感情を使っているかに気づき、<br>その使い道を、選べるようになることです。</p>
+    </div>
+  </section>
+
+  <!-- ===== 朝 ===== -->
+  <section id="morning" class="is-hidden">
+    <div class="card">
+      <div class="label">Morning</div>
+      <div class="ja">朝の3分｜意図する</div>
+      <div class="hint is-hidden valuesNote"></div>
+      <div class="q">
+        <p class="q__ask">今日は、何に時間を使いたい？</p>
+        <textarea id="m_time" placeholder="例：新しい企画を形にする時間"></textarea>
+      </div>
+      <div class="q">
+        <p class="q__ask">今日は、何に感情を使いたい？</p>
+        <textarea id="m_feel" placeholder="例：大切な人との時間を味わう"></textarea>
+      </div>
+      <div class="q">
+        <p class="q__ask">今日、自分の人生を前に進めるために、何をする？</p>
+        <textarea id="m_step" placeholder="例：気になっていた講座の説明会に申し込む"></textarea>
+      </div>
+      <div class="q">
+        <p class="q__ask">どんな状態で、一日を過ごしたい？</p>
+        <div class="choices" data-group="m_state">
+          <button class="choice">穏やかに</button><button class="choice">軽やかに</button>
+          <button class="choice">のびのび</button><button class="choice">ワクワク</button>
+          <button class="choice">丁寧に</button><button class="choice">ゆったり</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn btn--ghost" data-go="home">もどる</button>
+        <button class="btn btn--primary" id="saveMorning">今日を意図する</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 感情が動いたとき ===== -->
+  <section id="feel" class="is-hidden">
+    <div class="card">
+      <div class="label">When I feel</div>
+      <div class="ja">感情が動いたとき</div>
+      <p class="lead">感情は、あなたの本音を知るための情報です。<br>なくそうとしなくて大丈夫。</p>
+
+      <div class="q">
+        <p class="q__ask">何が起きた？</p>
+        <p class="q__sub">起きたことだけを、そのまま</p>
+        <textarea id="f_fact" placeholder="例：友人の成功の投稿を見た"></textarea>
+      </div>
+
+      <div class="q">
+        <p class="q__ask">どんな感情がわいた？</p>
+        <div class="choices" data-group="f_emo" id="emoChoices"></div>
+        <div class="hint is-hidden" id="emoAsk"></div>
+        <textarea id="f_answer" class="is-hidden" placeholder="思いつくままに"></textarea>
+      </div>
+
+      <div class="q">
+        <p class="q__ask">その出来事に、どんな意味をつけている？</p>
+        <p class="hint">起きたことと、自分がつけた意味は、別のものです。<br>例：返事が来ない（事実）<br>→「私は大切にされていない」（自分がつけた意味）</p>
+        <textarea id="f_mean" placeholder="例：私は大切にされていない、と思っている"></textarea>
+        <p class="q__sub" style="margin-top:12px">ほかの見方をするなら？</p>
+        <textarea id="f_other" placeholder="例：相手が忙しいだけかもしれない"></textarea>
+      </div>
+
+      <div class="q">
+        <p class="q__ask">頭で切り替える前に、カラダに戻る</p>
+        <div class="breath">
+          <button class="breath__circle" id="breathBtn" aria-label="呼吸を始める"><span id="breathText">押して<br>始める</span></button>
+          <p class="breath__guide" id="breathGuide">吐く息を長く、3回。<br>丸が大きくなったら吸って、小さくなったら吐きます。</p>
+          <p class="breath__list">呼吸は、どうなっている？<br>背中に、力が入っていない？<br>お腹は、緊張していない？<br>本当は、疲れていない？</p>
+        </div>
+        <p class="q__sub" style="margin-top:14px">そのとき、カラダはどうだった？（いくつでも）</p>
+        <div class="choices" data-group="f_body" data-multi="1">
+          <button class="choice">背中に力が入っていた</button><button class="choice">呼吸が浅かった</button>
+          <button class="choice">お腹が固かった</button><button class="choice">肩が上がっていた</button>
+          <button class="choice">歯を食いしばっていた</button><button class="choice">疲れていた</button>
+          <button class="choice">ゆるんでいた</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q__ask">そのことを、どれくらい考えていた？</p>
+        <p class="q__sub">出来事は数秒でも、考える時間は長くなりがちです</p>
+        <div class="choices" data-group="f_time">
+          <button class="choice">数分</button><button class="choice">30分くらい</button>
+          <button class="choice">1時間くらい</button><button class="choice">数時間</button><button class="choice">一日中</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q__ask">その感情を使って、何が得られた？</p>
+        <p class="q__sub">お金や時間と同じように、感情にも使い道があります</p>
+        <div class="choices" data-group="f_gain" data-multi="1">
+          <button class="choice">学び</button><button class="choice">気づき</button>
+          <button class="choice">次の一歩</button><button class="choice">喜び</button>
+          <button class="choice">つながり</button><button class="choice">まだわからない</button>
+        </div>
+      </div>
+
+      <div class="q">
+        <p class="q__ask">その感情の奥にある、本音は？</p>
+        <textarea id="f_honne" placeholder="例：私も、もっと自由に表現したい"></textarea>
+      </div>
+
+      <div class="q">
+        <p class="q__ask">次にできることを、ひとつだけ</p>
+        <div class="hint is-hidden valuesNote"></div>
+        <textarea id="f_next" placeholder="例：今日は、自分の企画に30分使う"></textarea>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn--ghost" data-go="home">もどる</button>
+        <button class="btn btn--primary" id="saveFeel">記録する</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 握れる・握れない ===== -->
+  <section id="hold" class="is-hidden">
+    <div class="card">
+      <div class="label">My Hands</div>
+      <div class="ja">頭から離れないことがあるとき</div>
+      <p class="q__sub">握れること・握れないことを仕分けて、心を軽くする</p>
+      <p class="lead">握れないものを、無理に動かそうとせず、<br>握れるものに、エネルギーを使う。</p>
+
+      <div class="two">
+        <div class="col"><p class="col__h">私が握れる領域</p>
+          <p class="area">自分の本音<br>自分の選択と行動<br>カラダのケア<br>意思表示<br>学びと実践<br>人との距離の取り方<br>次に意識を向ける先</p></div>
+        <div class="col"><p class="col__h">私が握れない領域</p>
+          <p class="area">他人の感情や価値観<br>家族やパートナーの選択<br>相手の行動や反応<br>物事が進む速さ<br>SNSの数字<br>過去の出来事<br>世の中の評価</p></div>
+      </div>
+      <p class="lead" style="margin-top:16px">ただし、握れないものを諦めるということではありません。<br>自分の意思を明確にし、必要な行動をしたら、<br>自分では決められない部分まで、握りしめない。<br>想像を超える現実は、その余白から生まれることもあります。</p>
+
+      <div class="q">
+        <p class="q__ask">今、気になっていることは？</p>
+        <input type="text" id="h_text" placeholder="例：相手からの返事がこない" />
+        <p class="q__ask" style="margin-top:18px">これは、私が握れること？</p>
+        <div class="choices">
+          <button class="choice" id="hYes">はい、握れる</button>
+          <button class="choice" id="hNo">いいえ、握れない</button>
+        </div>
+        <div id="hStepBox" class="is-hidden">
+          <p class="q__sub" style="margin-top:12px">次にできる、小さな一歩は？</p>
+          <input type="text" id="h_step" placeholder="例：自分の気持ちを一度だけ伝える" />
+          <div class="controls"><button class="btn btn--primary btn--small" id="hAddYes">入れる</button></div>
+        </div>
+        <div class="hint is-hidden" id="hNoNote">
+          その前に、ふたつだけ確かめてみましょう。<br>自分の意思は、伝えた？<br>自分にできることは、した？<br><br>まだなら、それが「握れる」一歩です。<br>もう済んでいたら、ここから先は握りしめずに。
+          <p style="margin-top:14px">感情を使わなくていい環境をつくるなら？</p>
+          <div class="choices" data-group="h_env" data-multi="1">
+            <button class="choice">通知をオフにする</button><button class="choice">見る時間を決める</button>
+            <button class="choice">少し距離を置く</button><button class="choice">ミュートする</button>
+            <button class="choice">今日はここまでにする</button>
+          </div>
+          <div class="controls" style="margin-top:12px"><button class="btn btn--primary btn--small" id="hAddNo">そっと置く</button></div>
+        </div>
+      </div>
+      <div class="two">
+        <div class="col"><p class="col__h">エネルギーを使う</p><p class="col__note">握れること・次の一歩</p><div id="listYes"></div></div>
+        <div class="col"><p class="col__h">そっと置いたもの</p><p class="col__note">握りしめなくていいこと</p><div id="listNo"></div></div>
+      </div>
+      <div class="controls"><button class="btn btn--ghost" data-go="home">もどる</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 夜 ===== -->
+  <section id="night" class="is-hidden">
+    <div class="card">
+      <div class="label">Night</div>
+      <div class="ja">夜の3分｜観察する</div>
+      <div id="nightMorning" class="hint is-hidden"></div>
+      <div class="q">
+        <p class="q__ask">今日、いちばん感情を使ったことは？</p>
+        <textarea id="n_most" placeholder="例：家族とのやりとり"></textarea>
+      </div>
+      <div class="q">
+        <p class="q__ask">それは、あなたにとって価値のある使い方だった？</p>
+        <div class="choices" data-group="n_value">
+          <button class="choice">価値があった</button><button class="choice">考えすぎていたかも</button><button class="choice">まだわからない</button>
+        </div>
+      </div>
+      <div class="q">
+        <p class="q__ask">そのとき、カラダはどんな状態だった？</p>
+        <div class="choices" data-group="n_body">
+          <button class="choice">ゆるんでいた</button><button class="choice">心地よかった</button>
+          <button class="choice">力が入っていた</button><button class="choice">呼吸が浅かった</button>
+          <button class="choice">疲れていた</button>
+        </div>
+      </div>
+      <div class="q">
+        <p class="q__ask">今日、受け取ったものは？</p>
+        <div class="choices" data-group="n_recv" data-multi="1">
+          <button class="choice">ありがとう</button><button class="choice">優しさ</button>
+          <button class="choice">応援</button><button class="choice">愛情</button>
+          <button class="choice">喜び</button><button class="choice">ご褒美</button>
+          <button class="choice">美しいもの</button><button class="choice">余白</button>
+        </div>
+      </div>
+      <div class="q">
+        <p class="q__ask">明日は、何にエネルギーを使いたい？</p>
+        <textarea id="n_tomorrow" placeholder="例：海を眺める時間をつくる"></textarea>
+      </div>
+      <div class="controls">
+        <button class="btn btn--ghost" data-go="home">もどる</button>
+        <button class="btn btn--primary" id="saveNight">今日を閉じる</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 大切にしたい5つ ===== -->
+  <section id="values" class="is-hidden">
+    <div class="card">
+      <div class="label">My Five</div>
+      <div class="ja">大切にしたい5つ</div>
+      <p class="lead">これから、もっと時間と感情を使いたいことを、5つ。<br>迷ったときは、ここに戻ってきましょう。</p>
+      <div class="q">
+        <input type="text" class="valIn" placeholder="例：自分のカラダを整えること" />
+        <input type="text" class="valIn" placeholder="例：家族との時間" />
+        <input type="text" class="valIn" placeholder="例：新しいことに挑戦すること" />
+        <input type="text" class="valIn" placeholder="例：美しいものを楽しむこと" />
+        <input type="text" class="valIn" placeholder="例：学びを深めること" />
+      </div>
+      <p class="hint">イライラしたり、考えすぎていると気づいたら、<br>今考えていることは、この5つにつながっている？<br>と、自分に聞いてみてください。</p>
+      <div class="controls">
+        <button class="btn btn--ghost" data-go="home">もどる</button>
+        <button class="btn btn--primary" id="saveValues">決める</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 使い方 ===== -->
+  <section id="howto" class="is-hidden">
+    <div class="card">
+      <div class="label">How to use</div>
+      <div class="ja">感情の家計簿の使い方</div>
+      <p class="lead">お金の使い方を知るために家計簿をつけるように、<br>自分の感情が何に使われているのかを記録するノートです。</p>
+      <div class="howto__list">
+        <p><b>はじめに｜大切にしたい5つ</b><br>これから、もっと時間と感情を使いたいことを5つ決めておきます。</p>
+        <p><b>朝の3分</b><br>今日は何に時間と感情を使いたいか、意図を置きます。</p>
+        <p><b>感情が動いたとき</b><br>イライラ、不安、羨ましい…。感情が動いたら、起きたこと、自分がつけた意味、カラダの状態、奥にある本音を書きます。感情は、本音を知るための大切な情報です。</p>
+        <p><b>頭から離れないことがあるとき</b><br>気になっていることを、自分で握れることと、握れないことに仕分けます。握れないものは、そっと置いておきます。</p>
+        <p><b>夜の3分</b><br>今日いちばん感情を使ったことと、受け取ったものを振り返ります。</p>
+        <p><b>わたしの記録</b><br>日ごとの記録と、よく動く感情、感情に使った時間が見えてきます。自分を責めるためではなく、自分を研究するための記録です。</p>
+        <p><b>まずは7日間</b><br>朝と夜の3分だけでも大丈夫です。すぐに切り替えられない日があっても、それも大切な人生の一部です。</p>
+      </div>
+      <p class="q__sub" style="margin-top:16px">記録は、お使いのスマホの中だけに保存されます。</p>
+      <div class="controls"><button class="btn btn--ghost" data-go="home">もどる</button></div>
+    </div>
+  </section>
+
+  <!-- ===== 記録 ===== -->
+  <section id="log" class="is-hidden">
+    <div class="card">
+      <div class="label">My Record</div>
+      <div class="ja">わたしの記録</div>
+      <p class="lead">自分を責めるためではなく、<br>自分を研究するための記録です。</p>
+      <div id="weekBox" class="hint is-hidden"></div>
+      <div id="emoBars" class="bars"></div>
+      <div id="logList" class="log"></div>
+      <div class="controls">
+        <button class="btn btn--ghost" data-go="home">もどる</button>
+        <button class="btn btn--primary btn--small" id="copyLog">記録をコピーする</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+document.addEventListener("touchstart", function(){}, {passive:true});
+var KEY = "begrace-kanjou-kakeibo-v1";
+var EMO = [
+  ["羨ましい","私は、本当は何が欲しい？"],
+  ["イライラ","私は、何を我慢している？"],
+  ["悔しい","私は、何を実現したい？"],
+  ["不安","何が不安で、どんな準備ができる？"],
+  ["寂しい","私は、どんなつながりを求めている？"],
+  ["悲しい","今は、その気持ちをそのまま感じていい。何を大切にしていた？"],
+  ["焦り","私は、何を急いで手に入れたいと思っている？"],
+  ["ワクワク","どんな可能性に、惹かれている？"],
+  ["嬉しい","何が、私を満たしてくれた？"]
+];
+function load(){ var d; try { d = JSON.parse(localStorage.getItem(KEY)); } catch(e){} d = d || {}; d.entries=d.entries||[]; d.hold=d.hold||[]; d.values=d.values||[]; return d; }
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+var DB = load();
+function $(id){ return document.getElementById(id); }
+function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function toast(t){ var e=$("toast"); e.textContent=t; e.classList.add("show"); setTimeout(function(){e.classList.remove("show");},2200); }
+function esc(s){ return String(s||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+var SECTIONS = ["home","morning","night","feel","hold","log","values","howto"];
+function go(id){
+  SECTIONS.forEach(function(s){ $(s).classList.toggle("is-hidden", s!==id); });
+  if(id==="log") renderLog();
+  if(id==="hold") renderHold();
+  if(id==="night") renderNightMorning();
+  if(id==="values") document.querySelectorAll(".valIn").forEach(function(x,i){ x.value = DB.values[i]||""; });
+  if(id==="home") renderDays();
+  renderValuesNote();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ go(b.getAttribute("data-go")); }); });
+
+// 感情の選択肢
+var emoBox = $("emoChoices");
+EMO.forEach(function(e){ var b=document.createElement("button"); b.className="choice"; b.textContent=e[0]; emoBox.appendChild(b); });
+
+// 選択チップ（ひとつ／いくつでも）
+document.querySelectorAll(".choices[data-group]").forEach(function(box){
+  var multi = box.getAttribute("data-multi")==="1";
+  box.addEventListener("click", function(ev){
+    var b = ev.target.closest(".choice"); if(!b) return;
+    if(multi){ b.classList.toggle("is-on"); }
+    else { var on=b.classList.contains("is-on"); box.querySelectorAll(".choice").forEach(function(x){x.classList.remove("is-on");}); if(!on) b.classList.add("is-on"); }
+    if(box.id==="emoChoices") showEmoAsk();
+  });
+});
+function picked(group){ var box=document.querySelector('.choices[data-group="'+group+'"]'); return Array.prototype.map.call(box.querySelectorAll(".choice.is-on"), function(x){return x.textContent;}); }
+function clearForm(sec){ sec.querySelectorAll("textarea,input[type=text]").forEach(function(x){x.value="";}); sec.querySelectorAll(".choice.is-on").forEach(function(x){x.classList.remove("is-on");}); }
+
+function showEmoAsk(){
+  var e = picked("f_emo")[0];
+  var ask=$("emoAsk"), ans=$("f_answer");
+  if(!e){ ask.classList.add("is-hidden"); ans.classList.add("is-hidden"); return; }
+  var q = EMO.filter(function(x){return x[0]===e;})[0][1];
+  ask.textContent = e + "　→　" + q; ask.classList.remove("is-hidden"); ans.classList.remove("is-hidden");
+}
+
+// 呼吸（4秒吸って、6秒吐く×3回）
+var breathing = false;
+$("breathBtn").addEventListener("click", function(){
+  if(breathing) return; breathing = true;
+  var c=$("breathBtn"), tx=$("breathText"), n=0;
+  function inhale(){
+    n++; tx.innerHTML="吸って<br><small>"+n+" / 3</small>";
+    c.style.transitionDuration="4s"; c.style.transform="scale(1.08)";
+    setTimeout(exhale, 4000);
+  }
+  function exhale(){
+    tx.innerHTML="吐いて<br><small>"+n+" / 3</small>";
+    c.style.transitionDuration="6s"; c.style.transform="scale(.72)";
+    setTimeout(function(){ if(n<3) inhale(); else done(); }, 6000);
+  }
+  function done(){
+    tx.innerHTML="おかえり<br>なさい"; breathing=false;
+    $("breathGuide").innerHTML="もう一度するときは、丸を押してください。";
+    setTimeout(function(){ tx.innerHTML="押して<br>始める"; }, 4000);
+    var b=document.querySelector('.choices[data-group="f_body"]'); if(b) b.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  inhale();
+});
+
+// 時間に合わせた入口
+(function(){
+  var h=new Date().getHours(), morning = (h>=4 && h<15);
+  if(!morning){
+    $("mainGate").setAttribute("data-go","night"); $("mainEn").textContent="Night";
+    $("mainJa").textContent="夜の3分を始める"; $("mainCopy").textContent="今日、何にエネルギーを使った？";
+    $("otherGate").setAttribute("data-go","morning"); $("otherGate").textContent="朝の3分";
+  }
+})();
+
+// 大切にしたい5つ
+$("saveValues").addEventListener("click", function(){
+  DB.values = Array.prototype.map.call(document.querySelectorAll(".valIn"), function(x){return x.value.trim();}).filter(Boolean);
+  save(DB); toast("大切にしたいことを決めました"); go("home");
+});
+function renderValuesNote(){
+  document.querySelectorAll(".valuesNote").forEach(function(b){
+    if(!DB.values.length){ b.classList.add("is-hidden"); return; }
+    b.innerHTML = "わたしが大切にしたいこと<br>" + DB.values.map(esc).join("　/　");
+    b.classList.remove("is-hidden");
+  });
+}
+function renderDays(){
+  var days = {}; DB.entries.forEach(function(e){ days[e.date]=1; });
+  var n = Object.keys(days).length, hasToday = !!days[today()];
+  $("dayCount").textContent = n===0 ? "まずは7日間。今日が1日目です" : (hasToday ? "今日で"+n+"日目" : "今日で"+(n+1)+"日目");
+}
+renderDays(); renderValuesNote();
+
+// 保存
+$("saveMorning").addEventListener("click", function(){
+  var en = {type:"morning", date:today(), at:Date.now(), time:$("m_time").value.trim(), feel:$("m_feel").value.trim(), step:$("m_step").value.trim(), state:picked("m_state")[0]||""};
+  if(!en.time && !en.feel && !en.step && !en.state){ toast("どれかひとつ、書いてみてくださいね"); return; }
+  DB.entries.push(en); save(DB); clearForm($("morning")); toast("今日の意図を置きました"); go("home");
+});
+$("saveFeel").addEventListener("click", function(){
+  var en = {type:"feel", date:today(), at:Date.now(), fact:$("f_fact").value.trim(), emo:picked("f_emo")[0]||"", answer:$("f_answer").value.trim(),
+    mean:$("f_mean").value.trim(), other:$("f_other").value.trim(),
+    body:picked("f_body"), time:picked("f_time")[0]||"", gain:picked("f_gain"), honne:$("f_honne").value.trim(), next:$("f_next").value.trim()};
+  if(!en.fact && !en.emo){ toast("何が起きたか、どんな感情かを書いてみてくださいね"); return; }
+  DB.entries.push(en); save(DB); clearForm($("feel")); showEmoAsk(); toast("記録しました。気づけたことが、もう一歩です"); go("home");
+});
+$("saveNight").addEventListener("click", function(){
+  var en = {type:"night", date:today(), at:Date.now(), most:$("n_most").value.trim(), value:picked("n_value")[0]||"", body:picked("n_body")[0]||"", recv:picked("n_recv"), tomorrow:$("n_tomorrow").value.trim()};
+  if(!en.most && !en.body && !en.recv.length && !en.tomorrow){ toast("どれかひとつ、書いてみてくださいね"); return; }
+  DB.entries.push(en); save(DB); clearForm($("night")); toast("おつかれさまでした。今日も受け取りましたね"); go("home");
+});
+function renderNightMorning(){
+  var m = DB.entries.filter(function(e){return e.type==="morning" && e.date===today();}).pop();
+  var box=$("nightMorning");
+  if(!m){ box.classList.add("is-hidden"); return; }
+  box.innerHTML = "今朝の意図<br>" + esc(m.time || m.feel) + (m.state ? "（"+esc(m.state)+"）" : "");
+  box.classList.remove("is-hidden");
+}
+
+// 握れる・握れない
+var hMode = null;
+$("hYes").addEventListener("click", function(){ hMode="yes"; $("hYes").classList.add("is-on"); $("hNo").classList.remove("is-on"); $("hStepBox").classList.remove("is-hidden"); $("hNoNote").classList.add("is-hidden"); });
+$("hNo").addEventListener("click", function(){ hMode="no"; $("hNo").classList.add("is-on"); $("hYes").classList.remove("is-on"); $("hNoNote").classList.remove("is-hidden"); $("hStepBox").classList.add("is-hidden"); });
+function addHold(kind){
+  var t=$("h_text").value.trim(); if(!t){ toast("気になっていることを書いてみてくださいね"); return; }
+  DB.hold.push({kind:kind, text:t, step: kind==="yes" ? $("h_step").value.trim() : "", env: kind==="no" ? picked("h_env") : [], at:Date.now()}); save(DB);
+  document.querySelectorAll('.choices[data-group="h_env"] .choice').forEach(function(x){x.classList.remove("is-on");});
+  $("h_text").value=""; $("h_step").value=""; hMode=null;
+  $("hYes").classList.remove("is-on"); $("hNo").classList.remove("is-on"); $("hStepBox").classList.add("is-hidden"); $("hNoNote").classList.add("is-hidden");
+  renderHold(); toast(kind==="yes" ? "エネルギーを使う方へ入れました" : "そっと置きました");
+}
+$("hAddYes").addEventListener("click", function(){ addHold("yes"); });
+$("hAddNo").addEventListener("click", function(){ addHold("no"); });
+function renderHold(){
+  ["yes","no"].forEach(function(k){
+    var box = $(k==="yes" ? "listYes" : "listNo"); box.innerHTML="";
+    DB.hold.forEach(function(h,i){ if(h.kind!==k) return;
+      var d=document.createElement("div"); d.className="item";
+      d.innerHTML = "<span>"+esc(h.text)+(h.step?"<small>一歩："+esc(h.step)+"</small>":"")+(h.env&&h.env.length?"<small>"+esc(h.env.join("・"))+"</small>":"")+"</span>";
+      var x=document.createElement("button"); x.className="done"; x.textContent = k==="yes" ? "できた" : "手放せた";
+      x.addEventListener("click", function(){ DB.hold.splice(i,1); save(DB); renderHold(); toast(k==="yes" ? "一歩、進みましたね" : "手放せましたね"); });
+      d.appendChild(x); box.appendChild(d);
+    });
+  });
+}
+function confirmDel(){ return window.confirm("この項目を消しますか？"); }
+
+// 記録
+function renderLog(){
+  var MIN = {"数分":5,"30分くらい":30,"1時間くらい":60,"数時間":180,"一日中":480};
+  var weekAgo = Date.now() - 7*24*3600*1000;
+  var wk = DB.entries.filter(function(e){return e.type==="feel" && e.at>=weekAgo;});
+  var mins = wk.reduce(function(s,e){return s+(MIN[e.time]||0);},0);
+  var wb=$("weekBox");
+  if(wk.length){
+    var hrs = mins>=60 ? "約"+(Math.round(mins/6)/10)+"時間" : "約"+mins+"分";
+    wb.innerHTML = "この7日間で、感情が動いたのは "+wk.length+"回<br>そのことを考えていた時間は、"+hrs;
+    wb.classList.remove("is-hidden");
+  } else wb.classList.add("is-hidden");
+  var feels = DB.entries.filter(function(e){return e.type==="feel" && e.emo;});
+  var bars=$("emoBars"); bars.innerHTML="";
+  if(feels.length){
+    var cnt={}; feels.forEach(function(e){cnt[e.emo]=(cnt[e.emo]||0)+1;});
+    var arr=Object.keys(cnt).map(function(k){return [k,cnt[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,6);
+    var max=arr[0][1];
+    bars.innerHTML = '<p class="q__sub">よく動く感情</p>' + arr.map(function(a){
+      return '<div class="bar"><span>'+esc(a[0])+'</span><div class="bar__track"><div class="bar__fill" style="width:'+Math.round(a[1]/max*100)+'%"></div></div><span class="bar__n">'+a[1]+'</span></div>';
+    }).join("");
+  }
+  var list=$("logList"); list.innerHTML="";
+  if(!DB.entries.length){ list.innerHTML='<p class="empty">まだ記録はありません。<br>朝の3分から始めてみてくださいね。</p>'; return; }
+  var byDay={}; DB.entries.forEach(function(e){ (byDay[e.date]=byDay[e.date]||[]).push(e); });
+  Object.keys(byDay).sort().reverse().forEach(function(day){
+    var h=document.createElement("p"); h.className="log__day"; h.textContent=day.replace(/-/g,"."); list.appendChild(h);
+    byDay[day].sort(function(a,b){return a.at-b.at;}).forEach(function(e){
+      var d=document.createElement("div"); d.className="entry"; d.innerHTML=entryHtml(e); list.appendChild(d);
+    });
+  });
+}
+function entryHtml(e){
+  if(e.type==="morning") return '<span class="tag">朝</span>'+(e.time?'<b>時間：</b>'+esc(e.time)+'<br>':'')+(e.feel?'<b>感情：</b>'+esc(e.feel)+'<br>':'')+(e.step?'<b>前に進める一歩：</b>'+esc(e.step)+'<br>':'')+(e.state?'<b>状態：</b>'+esc(e.state):'');
+  if(e.type==="night") return '<span class="tag">夜</span>'+(e.most?'<b>いちばん感情を使ったこと：</b>'+esc(e.most)+'<br>':'')+(e.value?'<b>使い方：</b>'+esc(e.value)+'<br>':'')+(e.body?'<b>カラダ：</b>'+esc(e.body)+'<br>':'')+(e.recv&&e.recv.length?'<b>受け取ったもの：</b>'+esc(e.recv.join("・"))+'<br>':'')+(e.tomorrow?'<b>明日：</b>'+esc(e.tomorrow):'');
+  return '<span class="tag">'+esc(e.emo||"感情")+'</span>'+(e.fact?'<b>起きたこと：</b>'+esc(e.fact)+'<br>':'')+(e.answer?'<b>問いかけ：</b>'+esc(e.answer)+'<br>':'')+(e.mean?'<b>つけた意味：</b>'+esc(e.mean)+'<br>':'')+(e.other?'<b>ほかの見方：</b>'+esc(e.other)+'<br>':'')+(e.body&&e.body.length?'<b>カラダ：</b>'+esc(e.body.join("・"))+'<br>':'')+(e.time?'<b>考えていた時間：</b>'+esc(e.time)+'<br>':'')+(e.gain&&e.gain.length?'<b>得られたもの：</b>'+esc(e.gain.join("・"))+'<br>':'')+(e.honne?'<b>本音：</b>'+esc(e.honne)+'<br>':'')+(e.next?'<b>次にできること：</b>'+esc(e.next):'');
+}
+$("copyLog").addEventListener("click", function(){
+  var txt = DB.entries.slice().sort(function(a,b){return a.at-b.at;}).map(function(e){
+    var div=document.createElement("div"); div.innerHTML=entryHtml(e).replace(/<br>/g,"\n"); return e.date+"\n"+div.textContent;
+  }).join("\n\n");
+  if(!txt){ toast("まだ記録はありません"); return; }
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ toast("記録をコピーしました"); }, function(){
+    var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("記録をコピーしました");
+  });
+});
+</script>
+</body>
+</html>
